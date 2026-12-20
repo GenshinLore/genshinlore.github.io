@@ -7,7 +7,7 @@
 
 @font-face {
     font-family: 'Genshin';
-    src: url('/fonts/genshin.woff2') format('woff2');
+    src: url('https://cdn.genshinlore.cn/fonts/genshin.woff2') format('woff2');
     font-weight: normal;
     font-style: normal;
 }
