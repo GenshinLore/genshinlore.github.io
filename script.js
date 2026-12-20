@@ -19,6 +19,14 @@ function goToMain() {
 
 window.goToMain = goToMain;
 
+window.resolveImageUrl = function(src) {
+    const normalizedSrc = String(src ?? '').replaceAll('\\', '/');
+    if (/^(?:[a-z][a-z\d+.-]*:|\/\/|\/)/i.test(normalizedSrc)) return normalizedSrc;
+
+    const assetPath = normalizedSrc.replace(/^(?:\.\.\/)+/, '').replace(/^\.\//, '');
+    return `https://cdn.genshinlore.cn/${assetPath}`;
+};
+
 // 全局的目录导航收起/展开函数
 let tocCollapseBtn, tocExpandBtn, tocSidebar;
 

@@ -129,7 +129,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const idx = data.indexOf(DELIM_ALT);
                 const src = idx >= 0 ? data.slice(0, idx) : data;
                 const alt = idx >= 0 ? data.slice(idx + 1) : '';
-                let fixedSrc = src.replaceAll('\\', '/').replace(/^\/?\.\.\//, '../../');
+                let fixedSrc = window.resolveImageUrl(src);
                 return `<img src="${fixedSrc}" alt="${alt}" class="timeline-image-inline" style="display:block;margin:0 auto 8px;max-width:100%;height:auto;"><span class="image-caption">${alt}</span>`;
             })
             .replaceAll(/\[\[\[LINK:([^\]]+)\]\]\]/g, (match, data) => {
@@ -139,7 +139,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 return `<a href="${url}" target="_blank" class="custom-link">${text}</a>`;
             })
             .replaceAll(/\[\[\[IMG:([^\]]+)\]\]\]/g, (match, src) => {
-                let fixedSrc = src.replaceAll('\\', '/').replace(/^\/?\.\.\//, '../../');
+                let fixedSrc = window.resolveImageUrl(src);
                 return `<img src="${fixedSrc}" alt="image" class="table-inline-image" style="display:block;margin:0 auto 8px;max-width:100%;height:auto;">`;
             });
 
@@ -299,7 +299,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (m) {
                     const alt = m[1];
                     const src = m[2];
-                    const fixedSrc = src.replace(/^\/?\.\.\//, '../../').replaceAll('\\', '/');
+                    const fixedSrc = window.resolveImageUrl(src);
                     const wrapper = document.createElement('div');
                     wrapper.style.cssText = 'text-align:center;margin:16px 0;';
                     wrapper.innerHTML = `<img src="${fixedSrc}" alt="${escapeHtml(alt)}" style="max-width:100%;height:auto;border-radius:4px;"><p class="image-caption" style="color:#8B7355;font-size:0.9em;margin-top:8px;">${escapeHtml(alt)}</p>`;
@@ -650,8 +650,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     return `<p>${html}</p>`;
                 }).join('');
                 if (introBg0Path && introBg1Path) {
-                    const fixedBg0 = introBg0Path.replace(/^\/?\.\.\//, '../../').replaceAll('\\', '/');
-                    const fixedBg1 = introBg1Path.replace(/^\/?\.\.\//, '../../').replaceAll('\\', '/');
+                    const fixedBg0 = window.resolveImageUrl(introBg0Path);
+                    const fixedBg1 = window.resolveImageUrl(introBg1Path);
                     const contentHTML = introBgContent
                         .filter(l => (l || '').trim())
                         .map(l => {
@@ -835,8 +835,8 @@ document.addEventListener('DOMContentLoaded', () => {
                             bg1Path = m1 ? m1[1] : '';
                             i++;
                         }
-                        const fixedBg0 = bg0Path.replace(/^\/?\.\.\//, '../../').replaceAll('\\', '/');
-                        const fixedBg1 = bg1Path.replace(/^\/?\.\.\//, '../../').replaceAll('\\', '/');
+                        const fixedBg0 = window.resolveImageUrl(bg0Path);
+                        const fixedBg1 = window.resolveImageUrl(bg1Path);
                         const wrapper = document.createElement('div');
                         wrapper.className = 'intro-bg';
                         const contentHTML = blockContent
@@ -865,7 +865,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                 i++;
                             }
                             i++;
-                            const fixedSrc = imgPath.replace(/^\/?\.\.\//, '../../').replaceAll('\\', '/');
+                            const fixedSrc = window.resolveImageUrl(imgPath);
                             const div = document.createElement('div');
                             div.className = 'second-intro';
 
@@ -932,7 +932,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         if (m) {
                             const alt = m[1];
                             const src = m[2];
-                            const fixedSrc = src.replace(/^\/?\.\.\//, '../../').replaceAll('\\', '/');
+                            const fixedSrc = window.resolveImageUrl(src);
                             const wrapper = document.createElement('div');
                             wrapper.className = 'timeline-image';
                             wrapper.innerHTML = `<img src="${fixedSrc}" alt="${escapeHtml(alt)}" style="max-width:calc(100% - 100px);display:block;margin:0 auto;"><p class="image-caption">${escapeHtml(alt)}</p>`;

@@ -2,7 +2,7 @@
 
 @font-face {
     font-family: 'Genshin';
-    src: url('/fonts/genshin.woff2') format('woff2');
+    src: url('https://cdn.genshinlore.cn/fonts/genshin.woff2') format('woff2');
     font-weight: normal;
     font-style: normal;
 }
@@ -19,7 +19,7 @@
 
 @font-face {
     font-family: 'Khaenriah';
-    src: url('fonts/Khaenriah.woff2') format('woff2');
+    src: url('https://cdn.genshinlore.cn/fonts/Khaenriah.woff2') format('woff2');
   font-weight: normal;
   font-style: normal;
 }
